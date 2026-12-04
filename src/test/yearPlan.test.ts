@@ -48,14 +48,14 @@ describe('academicYearStart / academicYearEnd', () => {
 describe('defaultHolidays', () => {
   it('типовые каникулы со сдвигом годов', () => {
     expect(HOLIDAYS_2024.filter((h) => h.kind === 'vacation')).toEqual([
-      { title: 'Осенние каникулы', startDate: '2024-10-27', endDate: '2024-11-02', kind: 'vacation' },
-      { title: 'Зимние каникулы', startDate: '2024-12-29', endDate: '2025-01-11', kind: 'vacation' },
-      { title: 'Весенние каникулы', startDate: '2025-03-23', endDate: '2025-03-29', kind: 'vacation' }
+      { title: 'Осенние каникулы', startDate: '2024-10-24', endDate: '2024-11-01', kind: 'vacation' },
+      { title: 'Зимние каникулы', startDate: '2024-12-31', endDate: '2025-01-10', kind: 'vacation' },
+      { title: 'Весенние каникулы', startDate: '2025-03-20', endDate: '2025-03-28', kind: 'vacation' }
     ])
     const h2025 = defaultHolidays('2025-09-01')
-    expect(h2025[0].startDate).toBe('2025-10-27')
-    expect(h2025[1].endDate).toBe('2026-01-11')
-    expect(h2025[2].startDate).toBe('2026-03-23')
+    expect(h2025[0].startDate).toBe('2025-10-24')
+    expect(h2025[1].endDate).toBe('2026-01-10')
+    expect(h2025[2].startDate).toBe('2026-03-20')
   })
 
   it('праздничные дни РФ внутри учебного года (kind=holiday, startDate=endDate)', () => {
@@ -114,22 +114,22 @@ describe('buildYearPlan: 7-дневная неделя', () => {
 
 describe('buildYearPlan: каникулы', () => {
   it('даты каникул (включая границы) исключаются из плана', () => {
-    // Вс 27.10.2024 и Сб 02.11.2024 — граничные дни осенних каникул
+    // Сб 26.10.2024 и Вс 27.10.2024 — внутри осенних каникул (24.10–01.11)
     const plan = buildYearPlan([slot(1, 7), slot(2, 6)], [], HOLIDAYS_2024, YEAR_START)
     const dates = plan.occurrences.map((o) => o.date)
+    expect(dates).not.toContain('2024-10-26')
     expect(dates).not.toContain('2024-10-27')
-    expect(dates).not.toContain('2024-11-02')
     expect(dates).not.toContain('2025-01-01')
     // соседние дни вне каникул остаются
-    expect(dates).toContain('2024-10-26')
-    expect(dates).toContain('2024-11-03')
-    expect(dates).toContain('2025-01-12')
+    expect(dates).toContain('2024-10-19')
+    expect(dates).toContain('2024-11-02')
+    expect(dates).toContain('2025-01-11')
   })
 
   it('holidayOn находит каникулы по границам включительно', () => {
-    expect(holidayOn('2024-10-27', HOLIDAYS_2024)?.title).toBe('Осенние каникулы')
-    expect(holidayOn('2024-11-02', HOLIDAYS_2024)?.title).toBe('Осенние каникулы')
-    expect(holidayOn('2024-10-26', HOLIDAYS_2024)).toBeUndefined()
+    expect(holidayOn('2024-10-24', HOLIDAYS_2024)?.title).toBe('Осенние каникулы')
+    expect(holidayOn('2024-11-01', HOLIDAYS_2024)?.title).toBe('Осенние каникулы')
+    expect(holidayOn('2024-10-23', HOLIDAYS_2024)).toBeUndefined()
   })
 
   it('ни одна тема не назначается на каникулярную дату', () => {
@@ -216,9 +216,9 @@ describe('buildYearPlan: любой учебный год', () => {
     const start = '2031-09-01'
     const holidays = defaultHolidays(start)
     expect(holidays.filter((h) => h.kind === 'vacation').map((h) => h.startDate)).toEqual([
-      '2031-10-27',
-      '2031-12-29',
-      '2032-03-23'
+      '2031-10-24',
+      '2031-12-31',
+      '2032-03-20'
     ])
     expect(holidays.filter((h) => h.kind === 'holiday').map((h) => h.startDate)).toEqual([
       '2031-11-04',
@@ -438,11 +438,11 @@ describe('buildYearPlan: переносы учебных дней (overrides)', 
   })
 
   it('перенос на каникулы не создаёт занятий', () => {
-    // 30.12.2024 — зимние каникулы; даже с переносом занятий нет
+    // 31.12.2024 — первый день зимних каникул; даже с переносом занятий нет
     const plan = buildYearPlan([slot(1, 1)], [], HOLIDAYS_2024, YEAR_START, [], [], [
-      { id: 1, date: '2024-12-30', asDayOfWeek: 1 }
+      { id: 1, date: '2024-12-31', asDayOfWeek: 1 }
     ])
-    expect(plan.occurrences.some((o) => o.date === '2024-12-30')).toBe(false)
+    expect(plan.occurrences.some((o) => o.date === '2024-12-31')).toBe(false)
   })
 
   it('без overrides поведение не меняется', () => {

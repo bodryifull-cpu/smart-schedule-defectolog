@@ -13,7 +13,7 @@ function createWindow() {
     minWidth: 1024,
     minHeight: 700,
     autoHideMenuBar: true,
-    icon: path.join(__dirname, '../public/pwa-512x512.png'),
+    icon: path.join(__dirname, '../dist/pwa-512x512.png'),
     webPreferences: {
       preload: path.join(__dirname, 'preload.cjs')
     }

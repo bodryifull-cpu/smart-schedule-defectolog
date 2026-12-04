@@ -31,6 +31,12 @@
   * {
     @apply border-border;
   }
+  html {
+    /* Запрещаем WebView Android автоматически увеличивать шрифт по системному
+       масштабу — иначе вёрстка «плывёт» на устройствах с крупным шрифтом. */
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
   body {
     @apply bg-background text-foreground;
   }

@@ -133,10 +133,10 @@ function MoveSection({
           )}
         </p>
       )}
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         <Input
           type="date"
-          className="w-44"
+          className="w-44 min-w-0"
           min={minDate}
           max={maxDate}
           value={moveDate}

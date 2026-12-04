@@ -4,7 +4,9 @@
   "version": "1.0.0",
   "type": "module",
   "main": "electron/main.cjs",
+  "desktopName": "smart-schedule-defectolog.desktop",
   "description": "Умное расписание дефектолога: расписание + КТП в одном календаре",
+  "homepage": "https://example.org/smart-schedule-defectolog",
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
@@ -13,7 +15,12 @@
     "fixtures": "node scripts/make-fixtures.mjs",
     "icons": "node scripts/make-icons.mjs",
     "desktop": "npm run build && electron .",
-    "dist:win": "node scripts/build-installer.mjs"
+    "dist:win": "node scripts/build-installer.mjs",
+    "dist:win:x64": "node scripts/build-installer.mjs --x64",
+    "dist:win:ia32": "node scripts/build-installer.mjs --ia32",
+    "dist:linux": "node scripts/build-linux.mjs",
+    "dist:linux:deb": "node scripts/build-linux.mjs deb",
+    "dist:linux:rpm": "node scripts/build-linux.mjs rpm"
   },
   "build": {
     "appId": "ru.defectolog.smartschedule",
@@ -21,10 +28,64 @@
     "directories": {
       "output": "release"
     },
-    "files": ["dist/**", "electron/**", "package.json"],
+    "files": [
+      "dist/**",
+      "electron/**",
+      "package.json"
+    ],
     "win": {
       "target": "nsis",
       "icon": "public/pwa-512x512.png"
+    },
+    "linux": {
+      "target": [
+        "deb",
+        "rpm"
+      ],
+      "syncDesktopName": true,
+      "icon": "public/pwa-512x512.png",
+      "category": "Office",
+      "packageCategory": "office",
+      "maintainer": "Smart Schedule Defectolog",
+      "vendor": "Smart Schedule Defectolog",
+      "executableName": "smart-schedule-defectolog",
+      "artifactName": "smart-schedule-defectolog-${version}-${arch}.${ext}",
+      "desktop": {
+        "entry": {
+          "Name": "Умное расписание дефектолога",
+          "GenericName": "Расписание и календарно-тематическое планирование",
+          "Comment": "Расписание и КТП в одном календаре"
+        }
+      }
+    },
+    "deb": {
+      "depends": [
+        "libgtk-3-0",
+        "libnotify4",
+        "libnss3",
+        "libxss1",
+        "libxtst6",
+        "xdg-utils",
+        "libatspi2.0-0",
+        "libuuid1",
+        "libsecret-1-0",
+        "libasound2"
+      ],
+      "compression": "gz"
+    },
+    "rpm": {
+      "depends": [
+        "gtk3",
+        "libnotify",
+        "nss",
+        "libXScrnSaver",
+        "(libXtst or libXtst6)",
+        "xdg-utils",
+        "at-spi2-core",
+        "(libuuid or libuuid1)",
+        "alsa-lib"
+      ],
+      "compression": "gzip"
     },
     "nsis": {
       "oneClick": false,
@@ -32,8 +93,11 @@
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
       "shortcutName": "Умное расписание",
-      "installerLanguages": ["ru-RU"],
-      "language": "1049"
+      "installerLanguages": [
+        "ru-RU"
+      ],
+      "language": "1049",
+      "artifactName": "${productName} Setup ${version}-${arch}.${ext}"
     }
   },
   "dependencies": {

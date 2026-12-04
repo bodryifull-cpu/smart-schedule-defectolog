@@ -55,12 +55,12 @@ export function academicYearEnd(schoolYearStart: string): string {
 export function defaultHolidays(schoolYearStart: string): Holiday[] {
   const y = Number(schoolYearStart.slice(0, 4))
   const vacations: Holiday[] = [
-    { title: 'Осенние каникулы', startDate: `${y}-10-27`, endDate: `${y}-11-02`, kind: 'vacation' },
-    { title: 'Зимние каникулы', startDate: `${y}-12-29`, endDate: `${y + 1}-01-11`, kind: 'vacation' },
+    { title: 'Осенние каникулы', startDate: `${y}-10-24`, endDate: `${y}-11-01`, kind: 'vacation' },
+    { title: 'Зимние каникулы', startDate: `${y}-12-31`, endDate: `${y + 1}-01-10`, kind: 'vacation' },
     {
       title: 'Весенние каникулы',
-      startDate: `${y + 1}-03-23`,
-      endDate: `${y + 1}-03-29`,
+      startDate: `${y + 1}-03-20`,
+      endDate: `${y + 1}-03-28`,
       kind: 'vacation'
     }
   ]
