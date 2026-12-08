@@ -44,39 +44,6 @@ npx cap sync android       # копирование dist в android-assets
 cd android && gradlew assembleDebug
 ```
 
-Release-сборка (подписанная, для RuStore):
-
-```bash
-cd android && gradlew assembleRelease
-```
-
-Готовый файл: `android/app/build/outputs/apk/release/app-release.apk`
-
-## Подпись для RuStore
-
-Release-подпись уже настроена:
-
-- `android/app/rustore.keystore` — ключ разработчика (RSA 2048, срок действия 30 лет);
-- `android/keystore.properties` — пароли и алиас ключа (оба файла в `.gitignore`);
-- `android/app/build.gradle` — `signingConfigs.release` читает параметры из `keystore.properties`.
-
-**ВАЖНО:** сделайте резервную копию `rustore.keystore` и `keystore.properties`
-(например, на флешку или в облако). При потере ключа обновить приложение
-в RuStore будет нельзя — придётся публиковать заново как новое.
-
-Проверка подписи:
-
-```bash
-"%LOCALAPPDATA%\Android\Sdk\build-tools\35.0.0\apksigner.bat" verify --print-certs android\app\build\outputs\apk\release\app-release.apk
-```
-
-Перед публикацией обновления увеличивайте `versionCode` и `versionName`
-в `android/app/build.gradle` (RuStore не примет APK с тем же versionCode).
-
-Загрузка: кабинет разработчика https://www.rustore.ru/console/ →
-«Создать приложение» → загрузить APK → заполнить описание, скриншоты,
-возрастной рейтинг и ссылку на политику конфиденциальности → на модерацию.
-
 ## Установка на устройство
 
 1. Скопируйте `app-debug.apk` на телефон/планшет.

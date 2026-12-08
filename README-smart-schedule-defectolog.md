@@ -229,8 +229,6 @@ npm run cap:sync     # Сборка и синхронизация с натив�
 npx cap open android # Открыть проект в Android Studio
 ```
 
-Release-сборка для RuStore требует локальных `android/keystore.properties` и `android/app/rustore.keystore`. Эти файлы содержат секретные данные, исключены из репозитория и должны храниться отдельно. Подробности приведены в [`android-app/README-ANDROID.md`](android-app/README-ANDROID.md).
-
 ## Тесты и проверка сборки
 
 Основная версия:
